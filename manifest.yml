@@ -1,0 +1,54 @@
+# Snowflake Native App Manifest
+# Badge Scanner Application
+
+manifest_version: 1
+
+version:
+  name: "BADGE_SCANNER"
+  label: "Badge Scanner"
+  comment: "AI-powered badge scanning with QR code detection and contact extraction"
+
+artifacts:
+  setup_script: scripts/setup.sql
+  readme: README.md
+  
+  default_streamlit: streamlit/badge_scanner_app.py
+
+configuration:
+  log_level: info
+  trace_level: off
+
+privileges:
+  - EXECUTE TASK
+  - CREATE SCHEMA
+  - CREATE TABLE
+  - CREATE STAGE
+  - CREATE STREAMLIT
+  - CREATE FUNCTION
+  - CREATE PROCEDURE
+  - USAGE ON WAREHOUSE
+
+references:
+  - warehouse:
+      label: "Warehouse for Badge Scanner"
+      description: "Compute warehouse for running badge processing tasks"
+      privileges:
+        - USAGE
+        - OPERATE
+      object_type: WAREHOUSE
+      multi_valued: false
+      register_callback: scripts/register_warehouse.sql
+
+application_roles:
+  - name: badge_scanner_admin
+    label: "Badge Scanner Administrator"
+    comment: "Full access to badge scanning functionality"
+  
+  - name: badge_scanner_user
+    label: "Badge Scanner User"
+    comment: "Standard user access for badge scanning"
+
+entities:
+  - entity_type: "SCHEMA"
+    entity_name: "APP_SCHEMA"
+    entity_domains: []

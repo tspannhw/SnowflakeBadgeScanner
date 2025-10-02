@@ -1,0 +1,26 @@
+# Test dependencies for Badge Scanner Native App
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0
+pytest-asyncio>=0.21.0
+pytest-xdist>=3.3.0
+pytest-html>=3.2.0
+pytest-json-report>=1.5.0
+
+# Mocking and test utilities
+mock>=4.0.3
+responses>=0.23.0
+factory-boy>=3.3.0
+faker>=19.0.0
+
+# Image processing for tests
+Pillow>=10.0.0
+opencv-python>=4.8.0
+qrcode>=7.4.2
+numpy>=1.24.0
+
+# Data processing for tests
+pandas>=2.0.0
+
+# Snowpark mocking (optional - for more advanced testing)
+# snowflake-snowpark-python>=1.11.0
